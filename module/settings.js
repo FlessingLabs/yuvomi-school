@@ -10,7 +10,7 @@
 import { api } from '/api.js';
 import { t } from '/i18n.js';
 import { esc } from '/utils/html.js';
-import { showToast } from '/utils/toast-show.js';
+import { showToast } from './lib/yuvomi-ui.js';
 import { createStore } from './lib/store.js';
 
 const ID = 'flessinglabs-school';

@@ -18,8 +18,7 @@
 import { api } from '/api.js';
 import { t, getFormatLocale } from '/i18n.js';
 import { esc } from '/utils/html.js';
-import { renderPageHeader, renderPageTitle, renderPageActions, renderPageBody, renderPageSection } from '/utils/page-layout.js';
-import { showToast } from '/utils/toast-show.js';
+import { pageMarkup, showToast } from './lib/yuvomi-ui.js';
 import { createStore, dataOf } from './lib/store.js';
 import { loadHolidays } from './lib/holidays.js';
 import { computeDay, positionAt, STATUS, SCHOOL } from './lib/day.js';
@@ -78,12 +77,13 @@ export async function render(container, { signal } = {}) {
 
   container.replaceChildren();
   container.insertAdjacentHTML('beforeend',
-    renderPageHeader({
+    pageMarkup({
       wrap: true,
-      title: renderPageTitle(esc(tr('title'))),
-      actions: renderPageActions('<div class="sp-tabs" role="tablist" data-sp="tabs"></div>'),
-    })
-    + renderPageBody({ className: 'sp', content: renderPageSection({ content: '<div data-sp="main" aria-busy="true"></div>' }) }));
+      title: tr('title'),
+      actions: '<div class="sp-tabs" role="tablist" data-sp="tabs"></div>',
+      bodyClass: 'sp',
+      content: '<div data-sp="main" aria-busy="true"></div>',
+    }));
   const main = container.querySelector('[data-sp="main"]');
   const tabs = container.querySelector('[data-sp="tabs"]');
 

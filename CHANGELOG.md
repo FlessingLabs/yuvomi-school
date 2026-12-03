@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 – 2026-12-03
+
+- **Läuft wieder mit Yuvomi ab 2.88:** Seit 2.88 dürfen Module von Yuvomi nur noch `/api.js`, `/i18n.js` und `/utils/html.js` importieren. Der Import von `/utils/page-layout.js` und `/utils/toast-show.js` ließ das Modul nicht laden („error loading dynamically imported module“), danach schaltete Yuvomi es ab. Seitenkopf und Rückmeldungen kommen jetzt aus `module/lib/yuvomi-ui.js` (Toasts weiter über Yuvomis eigene Anzeige). Ein Test verhindert solche Importe künftig. Geprüft mit Yuvomi 2.98.0; ältere Versionen funktionieren weiter.
+
 ## 1.3.0 – 2026-11-02
 
 - Kachel in der Übersicht: Den Namen eines Kindes antippen klappt dessen ganzen Tag auf (Stunden, Räume, Pausen, Nachmittag).
